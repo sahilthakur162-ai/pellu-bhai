@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Landing</title>
+  <style>
+    :root{
+      --bg:#070A12;
+      --fg:#EAF0FF;
+      --muted:rgba(234,240,255,.72);
+      --glass:rgba(255,255,255,.08);
+      --glass2:rgba(255,255,255,.12);
+      --border:rgba(255,255,255,.14);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--fg);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(120,80,255,.25), transparent 60%),
+                  radial-gradient(900px 600px at 85% 20%, rgba(0,200,255,.18), transparent 65%),
+                  radial-gradient(900px 700px at 50% 90%, rgba(255,60,170,.16), transparent 60%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Subtle moving blobs */
+    .blob{position:fixed; inset:auto; width:520px; height:520px; filter: blur(55px); opacity:.55; z-index:-1; border-radius:999px}
+    .blob.one{left:-140px; top:-140px; background:rgba(120,80,255,.35); animation: float1 10s ease-in-out infinite;}
+    .blob.two{right:-180px; top:120px; background:rgba(0,200,255,.28); animation: float2 12s ease-in-out infinite;}
+    .blob.three{left:20%; bottom:-220px; background:rgba(255,60,170,.22); animation: float3 14s ease-in-out infinite;}
+    @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+    @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,30px)}}
+    @keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+
+    /* Top nav */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(7,10,18,.8), rgba(7,10,18,.35));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(120,80,255,.9), rgba(0,200,255,.75));
+      box-shadow: 0 10px 30px rgba(120,80,255,.25);
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap}
+    .links a{
+      color:var(--muted); text-decoration:none; font-weight:600; font-size:14px;
+      padding:9px 12px; border-radius:12px;
+    }
+    .links a:hover{background:rgba(255,255,255,.06); color:var(--fg)}
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--fg);
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22)}
+    .btn.primary{
+      border:0;
+      background: linear-gradient(135deg, rgba(120,80,255,.95), rgba(0,200,255,.85));
+      box-shadow: 0 18px 50px rgba(80,120,255,.25);
+    }
+
+    /* Scroll-snap sections (like those Shorts websites) */
+    main{
+      scroll-snap-type: y mandatory;
+    }
+    section{
+      min-height: calc(100vh - 64px);
+      display:grid;
+      place-items:center;
+      padding: 56px 18px;
+      scroll-snap-align: start;
+    }
+
+    .wrap{width:min(1100px, 100%); display:grid; gap:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{padding: 22px}
+    .kicker{color: rgba(234,240,255,.82); font-weight:800; font-size:13px; letter-spacing:.12em; text-transform:uppercase}
+    h1{
+      margin:12px 0 10px;
+      font-size: clamp(34px, 4.6vw, 64px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+    .actions{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .pill{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      color: rgba(234,240,255,.85);
+      font-weight:700;
+      font-size: 13px;
+    }
+
+    /* Right side "phone" preview */
+    .phone{
+      position:relative;
+      border-radius: 28px;
+      padding: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      height: 100%;
+      min-height: 420px;
+    }
+    .screen{
+      height:100%;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(120,80,255,.22), rgba(0,200,255,.14));
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      position:relative;
+    }
+    .screen::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(120,80,255,.45), transparent 40%),
+                  radial-gradient(circle at 70% 45%, rgba(0,200,255,.35), transparent 45%),
+                  radial-gradient(circle at 50% 80%, rgba(255,60,170,.25), transparent 45%);
+      transform: rotate(18deg);
+      opacity:.9;
+      animation: sheen 7s ease-in-out infinite;
+    }
+    @keyframes sheen{0%,100%{transform:rotate(18deg) translate(0,0)}50%{transform:rotate(18deg) translate(28px,-22px)}}
+    .screen .overlay{
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding:16px;
+      background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.0) 55%);
+    }
+    .mini-title{font-weight:900; font-size:16px; letter-spacing:-.01em}
+    .mini-sub{margin:6px 0 0; color: rgba(234,240,255,.78); font-weight:600; font-size:13px}
+
+    /* Feature cards */
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:14px;
+      margin-top: 10px;
+    }
+    .feature{
+      padding:16px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .feature b{display:block; margin-bottom:6px; font-size:15px}
+    .feature p{margin:0; color:var(--muted); line-height:1.55; font-size:14px}
+
+    /* Reveal animations */
+    [data-reveal]{
+      opacity:0; transform: translateY(14px) scale(.98);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    [data-reveal].in{
+      opacity:1; transform: translateY(0) scale(1);
+    }
+
+    /* Footer */
+    footer{
+      padding: 28px 18px 44px;
+      color: rgba(234,240,255,.65);
+      text-align:center;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr}
+      .phone{min-height:360px}
+      .features{grid-template-columns: 1fr; }
+      section{min-height:auto; scroll-snap-align:none}
+      main{scroll-snap-type:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>BrandName</div>
+      </div>
+      <nav class="links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn primary" href="#showcase">Get Started →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home">
+      <div class="wrap">
+        <div class="grid">
+          <div class="card pad" data-reveal>
+            <div class="kicker">FAST • CLEAN • MODERN</div>
+            <h1>Build a website that looks premium in seconds.</h1>
+            <p class="sub">
+              Scroll-snap sections, smooth animations, glass UI, and a mobile-first layout —
+              perfect for portfolios, agencies, creators, and product landing pages.
+            </p>
+
+            <div class="actions">
+              <a class="btn primary" href="#features">Explore Features →</a>
+              <a class="btn" href="#contact">Book a Call</a>
+              <span class="pill">⚡ 60fps animations</span>
+              <span class="pill">📱 Mobile-first</span>
+            </div>
+          </div>
+
+          <div class="card phone" data-reveal>
+            <div class="screen">
+              <div class="overlay">
+                <div class="mini-title">Preview Panel</div>
+                <div class="mini-sub">Drop your image/video here later</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="features" id="features">
+          <div class="feature card" data-reveal>
+            <b>Scroll-Snap</b>
+            <p>Sections snap like a smooth reel/shorts-style website.</p>
+          </div>
+          <div class="feature card" data-reveal>
+            <b>Reveal Animations</b>
+            <p>Elements animate in using IntersectionObserver.</p>
+          </div>
+          <div class="feature card" data-reveal>
+            <b>Easy Customization</b>
+            <p>Change text, colors, and sections in minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase">
+      <div class="wrap">
+        <div class="grid">
+          <div class="card pad" data-reveal>
+            <div class="kicker">SHOWCASE</div>
+            <h1>Clean sections that sell.</h1>
+            <p class="sub">
+              Use this area for your YouTube/Instagram creator brand, services, or a product.
+              Add screenshots, testimonials, pricing, or a video background.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#contact">Want this customized? →</a>
+              <span class="pill">✨ Glass UI</span>
+              <span class="pill">🚀 Fast load</span>
+            </div>
+          </div>
+
+          <div class="card pad" data-reveal>
+            <div class="kicker">WHAT YOU GET</div>
+            <div style="display:grid; gap:12px; margin-top:12px">
+              <div class="feature">
+                <b>Hero + CTA</b>
+                <p>Big headline, buttons, and a “phone preview” style panel.</p>
+              </div>
+              <div class="feature">
+                <b>Sections & cards</b>
+                <p>Perfect for services, creators, portfolios, and product pages.</p>
+              </div>
+              <div class="feature">
+                <b>Smooth nav</b>
+                <p>Links scroll smoothly to each section.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="card pad" data-reveal>
+          <div class="kicker">CONTACT</div>
+          <h1>Let’s publish it.</h1>
+          <p class="sub">Replace this form with your own (EmailJS / Formspree / backend) when you’re ready.</p>
+
+          <form onsubmit="event.preventDefault(); alert('Form demo — connect to backend/email service.');"
+                style="display:grid; gap:12px; max-width:520px;">
+            <input required placeholder="Your name"
+              style="padding:14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--fg);outline:none;">
+            <input required type="email" placeholder="Email"
+              style="padding:14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--fg);outline:none;">
+            <textarea required rows="4" placeholder="Message"
+              style="padding:14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--fg);outline:none;resize:vertical;"></textarea>
+            <button class="btn primary" type="submit" style="justify-content:center; cursor:pointer;">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="y"></span> BrandName • Built with HTML/CSS/JS</footer>
+
+  <script>
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting) en.target.classList.add('in');
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+    // Footer year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
